@@ -895,3 +895,13 @@ def test_readonly():
 
 if __name__ == '__main__':
     pytest.main()
+
+
+def test_union_respects_read_only():
+    rect = pyrect.Rect(1, 2, 3, 4, readOnly=True)
+    larger = pyrect.Rect(0, 0, 10, 10)
+    with pytest.raises(pyrect.PyRectException):
+        rect.union(larger)
+    with pytest.raises(pyrect.PyRectException):
+        rect.unionAll([larger])
+    assert rect.box == (1, 2, 3, 4)
