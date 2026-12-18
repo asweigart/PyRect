@@ -1233,6 +1233,8 @@ class Rect(object):
 
         # TODO - Change otherRect so that it could be a point as well.
 
+        if self._readOnly:
+            raise PyRectException("Rect object is read-only")
         unionLeft = min(self._left, otherRect._left)
         unionTop = min(self._top, otherRect._top)
         unionRight = max(self.right, otherRect.right)
@@ -1257,6 +1259,8 @@ class Rect(object):
 
         # TODO - Change otherRect so that it could be a point as well.
 
+        if self._readOnly:
+            raise PyRectException("Rect object is read-only")
         otherRects = list(otherRects)
         otherRects.append(self)
 
